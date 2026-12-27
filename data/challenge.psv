@@ -1,0 +1,13 @@
+kind|question|facts|gold
+paraphrase|Is there a stipend for setting up a desk at home?|$350|Remote Work Policy.pdf@Page 3@2
+paraphrase|I want to study on company time. How much can I spend on courses each year?|$1,200|Learning Benefits.docx@Paragraph 1@1
+paraphrase|Can we keep unused vacation into next year?|March 31|Employee Handbook.pdf@Page 2@1
+paraphrase|What person runs the product design group?|Mina Chen|Team Directory.csv@Row 2@1
+paraphrase|I am checking in at reception. What identification should I bring?|photo ID|Office FAQ.txt@Section 1@1
+paraphrase|Which system tracks incident reports?|Sentinel|Incident Response.txt@Section 3@1
+multi|Where do invoices go and what is the hotel cap per night?|invoices@acmelabs.example~$180|Procurement Guide.docx@Paragraph 2@1~Travel Policy.pdf@Page 2@1
+multi|How many days of annual leave and sick leave do we have?|22 days~10 paid sick days|Employee Handbook.pdf@Page 1@1~Employee Handbook.pdf@Page 3@1
+missing|What is the Atlas Pro subscription price?||
+missing|Can I bring my dog into the office?||
+missing|Does the VPN work with Linux?||
+missing|Does the annual leave policy cover contractors?||

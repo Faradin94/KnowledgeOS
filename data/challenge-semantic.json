@@ -1,0 +1,222 @@
+[
+  {
+    "kind": "paraphrase",
+    "question": "Is there a stipend for setting up a desk at home?",
+    "expected": "Remote Work Policy.pdf@Page 3@2",
+    "retrieved": [
+      "Remote Work Policy.pdf@Page 3@2",
+      "Office FAQ.txt@Section 1@1",
+      "Travel Policy.pdf@Page 3@1",
+      "Travel Policy.pdf@Page 2@1",
+      "Remote Work Policy.pdf@Page 1@2"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 5.408
+  },
+  {
+    "kind": "paraphrase",
+    "question": "I want to study on company time. How much can I spend on courses each year?",
+    "expected": "Learning Benefits.docx@Paragraph 1@1",
+    "retrieved": [
+      "Learning Benefits.docx@Paragraph 1@1",
+      "Employee Handbook.pdf@Page 1@1",
+      "Learning Benefits.docx@Paragraph 2@1",
+      "Remote Work Policy.pdf@Page 3@2",
+      "Travel Policy.pdf@Page 3@1"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 5.487
+  },
+  {
+    "kind": "paraphrase",
+    "question": "Can we keep unused vacation into next year?",
+    "expected": "Employee Handbook.pdf@Page 2@1",
+    "retrieved": [
+      "Employee Handbook.pdf@Page 2@1",
+      "Employee Handbook.pdf@Page 4@1",
+      "Learning Benefits.docx@Paragraph 3@1",
+      "Employee Handbook.pdf@Page 3@1",
+      "Employee Handbook.pdf@Page 1@1"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 4.911
+  },
+  {
+    "kind": "paraphrase",
+    "question": "What person runs the product design group?",
+    "expected": "Team Directory.csv@Row 2@1",
+    "retrieved": [
+      "Team Directory.csv@Row 2@1",
+      "Team Directory.csv@Row 3@1",
+      "Customer Support.txt@Section 3@1",
+      "Atlas Product Guide.docx@Paragraph 1@1",
+      "Team Directory.csv@Row 4@1"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 4.837
+  },
+  {
+    "kind": "paraphrase",
+    "question": "I am checking in at reception. What identification should I bring?",
+    "expected": "Office FAQ.txt@Section 1@1",
+    "retrieved": [
+      "Office FAQ.txt@Section 4@1",
+      "Office FAQ.txt@Section 1@1",
+      "Onboarding Checklist.docx@Paragraph 2@1"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 5.222
+  },
+  {
+    "kind": "paraphrase",
+    "question": "Which system tracks incident reports?",
+    "expected": "Incident Response.txt@Section 3@1",
+    "retrieved": [
+      "Incident Response.txt@Section 3@1",
+      "Incident Response.txt@Section 2@1",
+      "Atlas Product Guide.docx@Paragraph 1@1",
+      "Atlas Product Guide.docx@Paragraph 4@1",
+      "Customer Support.txt@Section 1@1"
+    ],
+    "recall": 1.0,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": false,
+    "ms": 4.628
+  },
+  {
+    "kind": "multi",
+    "question": "Where do invoices go and what is the hotel cap per night?",
+    "expected": "Procurement Guide.docx@Paragraph 2@1~Travel Policy.pdf@Page 2@1",
+    "retrieved": [
+      "Procurement Guide.docx@Paragraph 2@1",
+      "Travel Policy.pdf@Page 2@1",
+      "Procurement Guide.docx@Paragraph 1@1",
+      "Travel Policy.pdf@Page 3@1",
+      "Procurement Guide.docx@Paragraph 3@1"
+    ],
+    "recall": 1.0,
+    "cited": [
+      "Procurement Guide.docx@Paragraph 2@1",
+      "Travel Policy.pdf@Page 2@1"
+    ],
+    "correct_cites": 2,
+    "answer": "Send vendor invoices to invoices@acmelabs.example with the purchase order number. [1]\n\nDomestic hotel stays are capped at $180 per night before tax. [2]",
+    "correct": true,
+    "ms": 9.093
+  },
+  {
+    "kind": "multi",
+    "question": "How many days of annual leave and sick leave do we have?",
+    "expected": "Employee Handbook.pdf@Page 1@1~Employee Handbook.pdf@Page 3@1",
+    "retrieved": [
+      "Employee Handbook.pdf@Page 2@1",
+      "Employee Handbook.pdf@Page 3@1",
+      "Employee Handbook.pdf@Page 1@1",
+      "Employee Handbook.pdf@Page 2@1",
+      "Employee Handbook.pdf@Page 3@1"
+    ],
+    "recall": 1.0,
+    "cited": [
+      "Employee Handbook.pdf@Page 2@1",
+      "Employee Handbook.pdf@Page 3@1"
+    ],
+    "correct_cites": 1,
+    "answer": "Up to five unused annual leave days can be carried over to March 31. [1]\n\nEmployees receive 10 paid sick days per year. [2]",
+    "correct": false,
+    "ms": 9.401
+  },
+  {
+    "kind": "missing",
+    "question": "What is the Atlas Pro subscription price?",
+    "expected": "",
+    "retrieved": [
+      "Atlas Product Guide.docx@Paragraph 2@1",
+      "Release Playbook.txt@Section 1@1",
+      "Atlas Product Guide.docx@Paragraph 1@1",
+      "Customer Support.txt@Section 3@1",
+      "Atlas Product Guide.docx@Paragraph 3@1"
+    ],
+    "recall": null,
+    "cited": [
+      "Atlas Product Guide.docx@Paragraph 2@1"
+    ],
+    "correct_cites": 0,
+    "answer": "The Atlas Pro plan includes 50 dashboards and 25 seats. [1]",
+    "correct": false,
+    "ms": 4.747
+  },
+  {
+    "kind": "missing",
+    "question": "Can I bring my dog into the office?",
+    "expected": "",
+    "retrieved": [
+      "Remote Work Policy.pdf@Page 3@2",
+      "Office FAQ.txt@Section 3@1",
+      "Office FAQ.txt@Section 1@1",
+      "Remote Work Policy.pdf@Page 1@2",
+      "Procurement Guide.docx@Paragraph 1@1"
+    ],
+    "recall": null,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": true,
+    "ms": 5.201
+  },
+  {
+    "kind": "missing",
+    "question": "Does the VPN work with Linux?",
+    "expected": "",
+    "retrieved": [
+      "VPN Setup Guide.pdf@Page 2@1",
+      "VPN Setup Guide.pdf@Page 1@1",
+      "VPN Setup Guide.pdf@Page 3@1"
+    ],
+    "recall": null,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": true,
+    "ms": 8.043
+  },
+  {
+    "kind": "missing",
+    "question": "Does the annual leave policy cover contractors?",
+    "expected": "",
+    "retrieved": [
+      "Employee Handbook.pdf@Page 2@1",
+      "Employee Handbook.pdf@Page 1@1",
+      "Employee Handbook.pdf@Page 3@1",
+      "Remote Work Policy.pdf@Page 1@2",
+      "Onboarding Checklist.docx@Paragraph 1@1"
+    ],
+    "recall": null,
+    "cited": [],
+    "correct_cites": 0,
+    "answer": "I can\u2019t provide a supported answer from the documents you can access. Try a more specific question or add a relevant source.",
+    "correct": true,
+    "ms": 5.694
+  }
+]

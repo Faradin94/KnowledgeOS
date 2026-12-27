@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "cases",
+    "strategy": "semantic",
+    "cases": 68,
+    "recall@5": "100.0%",
+    "citations": "100.0%",
+    "answers": "98.1%",
+    "abstention": "100%",
+    "mean ms": 4.7
+  },
+  {
+    "dataset": "cases",
+    "strategy": "hybrid",
+    "cases": 68,
+    "recall@5": "100.0%",
+    "citations": "100.0%",
+    "answers": "98.1%",
+    "abstention": "100%",
+    "mean ms": 4.51
+  },
+  {
+    "dataset": "challenge",
+    "strategy": "semantic",
+    "cases": 12,
+    "recall@5": "100.0%",
+    "citations": "60.0%",
+    "answers": "12.5%",
+    "abstention": "75.0%",
+    "mean ms": 5.85
+  },
+  {
+    "dataset": "challenge",
+    "strategy": "hybrid",
+    "cases": 12,
+    "recall@5": "100.0%",
+    "citations": "60.0%",
+    "answers": "12.5%",
+    "abstention": "75.0%",
+    "mean ms": 5.86
+  }
+]

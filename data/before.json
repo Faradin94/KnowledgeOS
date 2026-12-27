@@ -1,0 +1,20 @@
+[
+  {
+    "strategy": "semantic",
+    "cases": 68,
+    "recall@5": "98.1%",
+    "citations": "96.4%",
+    "answers": "90.6%",
+    "abstention": "93.3%",
+    "mean ms": 5.07
+  },
+  {
+    "strategy": "hybrid",
+    "cases": 68,
+    "recall@5": "100.0%",
+    "citations": "96.4%",
+    "answers": "90.6%",
+    "abstention": "93.3%",
+    "mean ms": 5.03
+  }
+]

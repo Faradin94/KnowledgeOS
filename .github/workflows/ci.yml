@@ -1,0 +1,43 @@
+name: KnowledgeOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: knowledge
+          POSTGRES_USER: kos
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kos -d knowledge"
+          --health-interval 5s --health-retries 15 --health-timeout 4s
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci && npm run build
+        working-directory: web
+      - run: |
+          sudo apt-get update && sudo apt-get install -y tesseract-ocr
+          python -m pip install -r requirements-dev.txt
+          python fetch_models.py
+          python -m playwright install --with-deps chromium
+          python -m pytest -q
+          python evaluate.py
+      - run: python check_postgres.py
+        env:
+          DATABASE_URL: postgresql://kos:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/knowledge
+      - run: docker build -t knowledgeos:ci .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: data/*.json
