@@ -6,7 +6,9 @@ Python · FastAPI · React · TypeScript · PostgreSQL · pgvector · ONNX
 
 A document assistant for teams who need to check the source of a policy before acting on it. Ask about leave, budgets or support procedures and jump directly to the cited version and passage. Acme Labs, the included company, is entirely fictional.
 
-![KnowledgeOS dashboard](docs/dashboard.png)
+![KnowledgeOS dashboard — light mode](docs/screenshots/dashboard-light.webp)
+
+*Actual KnowledgeOS interface showing a fictional demo workspace, its indexed documents and knowledge-base metrics.*
 
 ## Results at a glance
 
@@ -26,7 +28,23 @@ Both evaluation datasets guided development. See the [full evaluation](EVALUATIO
 
 ## Demo in under three minutes
 
-![AI assistant with clickable citations](docs/assistant.png)
+### Document-grounded AI assistant
+
+![AI assistant answering a question with a clickable source citation](docs/screenshots/assistant-citation.webp)
+
+The assistant retrieves passages from the indexed document set, answers with references and lets the user inspect supporting sources.
+
+### Analytics and evaluation
+
+![Analytics dashboard showing response timing, citation validity, and development evaluation results](docs/screenshots/analytics.webp)
+
+Workspace activity is shown separately from the reproducible fictional-dataset evaluation. Results are development benchmarks, not independently validated production performance.
+
+### Dark mode
+
+![KnowledgeOS dashboard — dark mode](docs/screenshots/dashboard-dark.webp)
+
+The same responsive workspace supports light and dark themes. [View the mobile layout](docs/mobile.png).
 
 [Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md) · [Demo walkthrough](DEMO_SCRIPT.md) · [Interview preparation](INTERVIEW_GUIDE.md) · [Learning guide](LEARNING_GUIDE.md)
 
