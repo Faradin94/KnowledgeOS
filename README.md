@@ -1,52 +1,64 @@
-# KnowledgeOS
+[![KnowledgeOS — Trace an answer to the exact document version. Difficult questions answered correctly, 1 of 8 with semantic search and 5 of 8 with hybrid search and reranking.](overview-card.svg)](#results-at-a-glance)
 
-**Enterprise document intelligence | Retrieval-Augmented Generation (RAG)**
+![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=flat&logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/React-15253E?style=flat&logo=react&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-345779?style=flat&logo=postgresql&logoColor=white) ![pgvector](https://img.shields.io/badge/pgvector-5C4BA4?style=flat) ![Python](https://img.shields.io/badge/Python-244C78?style=flat&logo=python&logoColor=white)
 
-Python · FastAPI · React · TypeScript · PostgreSQL · pgvector · ONNX
+**Which policy is current, and where does it say that?** KnowledgeOS searches documents a reader can access and opens the exact version and passage behind an answer. The included Acme Labs workspace uses fictional data.
 
-A document assistant for teams who need to check the source of a policy before acting on it. Ask about leave, budgets or support procedures and jump directly to the cited version and passage. Acme Labs, the included company, is entirely fictional.
+[Results](#results-at-a-glance) · [Product tour](#demo-in-under-three-minutes) · [Run locally](#start-here) · [Architecture](#architecture) · [Testing](#development-and-checks) · [Limits](#limits-and-next-steps)
 
-![KnowledgeOS dashboard — light mode](docs/screenshots/dashboard-light.webp)
+[![KnowledgeOS dashboard with search, recently indexed documents and workspace activity](docs/screenshots/dashboard-light.webp)](docs/screenshots/dashboard-light.webp)
 
-*Actual KnowledgeOS interface showing a fictional demo workspace, its indexed documents and knowledge-base metrics.*
+*The demo workspace contains 14 documents. A reader can check a policy, follow its citation and inspect the earlier rule without searching through a shared drive.*
 
 ## Results at a glance
 
-| 30/30 automated tests | 80 evaluation scenarios | 14 fictional documents |
-| :---: | :---: | :---: |
-| Unit, API, OCR and browser tests | Core and difficult retrieval questions | Multiple file formats and versions |
+**On eight difficult questions, hybrid retrieval with reranking answered five correctly. Semantic search alone answered one.** Both strategies found the required sources in the top five results every time. The remaining challenge was deciding which passages justified an answer.
 
-This project demonstrates document ingestion, local transformer inference, hybrid ranking, versioned citations, role-based access and reproducible evaluation.
-
-| Development benchmark | Semantic | Hybrid + reranking |
+| Development benchmark | Semantic search | Hybrid + reranking |
 | --- | ---: | ---: |
-| Core answerable questions | 52/53 | 53/53 |
-| Challenging answerable questions | 1/8 | 5/8 |
-| Challenging unsupported questions declined | 3/4 | 4/4 |
+| Core answers correct | 52 / 53 | 53 / 53 |
+| Unsupported core questions declined | 15 / 15 | 15 / 15 |
+| Challenging answers correct | 1 / 8 | 5 / 8 |
+| Unsupported challenge questions declined | 3 / 4 | 4 / 4 |
+| Mean challenge pipeline time | 6.06 ms | 15.38 ms |
 
-Both evaluation datasets guided development. See the [full evaluation](EVALUATION.md) for the limitations, per-case results and reproduction steps.
+Hybrid retrieval combines keyword and vector search. Reranking, question splitting and evidence checks changed together. The comparison cannot isolate the effect of any one change. The additional processing also increased local pipeline time. Timings exclude networking, persistence, UI rendering and optional generation.
+
+Both collections guided development. See the [scoring method and three missed answers](EVALUATION.md) and [recorded results](data/results.json).
 
 ## Demo in under three minutes
 
+| Team | Question to try | What to verify |
+| --- | --- | --- |
+| HR | What’s our remote work policy? | Version 2 allows three days with approval. Version 1 allowed one. |
+| People operations | What is the learning budget and how many paid sick days do we get? | Check the $1,200 budget and 10 days against two different sources. |
+| IT support | How do I reset my VPN? | Open the cited passage and check the procedure. |
+| Finance | What is our stock ticker? | The assistant should decline because the documents lack this information. |
+
 ### Document-grounded AI assistant
 
-![AI assistant answering a question with a clickable source citation](docs/screenshots/assistant-citation.webp)
+[![KnowledgeOS answering a VPN reset question with a clickable citation](docs/screenshots/assistant-citation.webp)](docs/screenshots/assistant-citation.webp)
 
-The assistant retrieves passages from the indexed document set, answers with references and lets the user inspect supporting sources.
+Open a citation to inspect the source, then compare it with the other retrieved passages. For a multi-part question, export the answer with its supporting evidence.
+
+<details>
+<summary><strong>More screens</strong> · Analytics, dark mode and mobile</summary>
 
 ### Analytics and evaluation
 
-![Analytics dashboard showing response timing, citation validity, and development evaluation results](docs/screenshots/analytics.webp)
+[![Analytics showing response timing, citation validity and development benchmarks](docs/screenshots/analytics.webp)](docs/screenshots/analytics.webp)
 
-Workspace activity is shown separately from the reproducible fictional-dataset evaluation. Results are development benchmarks, not independently validated production performance.
+Workspace activity and the reproducible evaluation use separate measurements. Live citation validity checks whether a passage exists. Benchmark correctness compares the selected sources against labeled answers.
 
 ### Dark mode
 
-![KnowledgeOS dashboard — dark mode](docs/screenshots/dashboard-dark.webp)
+[![KnowledgeOS document dashboard in dark mode](docs/screenshots/dashboard-dark.webp)](docs/screenshots/dashboard-dark.webp)
 
-The same responsive workspace supports light and dark themes. [View the mobile layout](docs/mobile.png).
+<a href="docs/mobile.png"><img src="docs/mobile.png" width="230" alt="KnowledgeOS mobile workspace"></a>
 
-[Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md) · [Demo walkthrough](DEMO_SCRIPT.md) · [Interview preparation](INTERVIEW_GUIDE.md) · [Learning guide](LEARNING_GUIDE.md)
+</details>
+
+[Demo walkthrough](DEMO_SCRIPT.md) · [Architecture and trust boundaries](ARCHITECTURE.md) · [Evaluation report](EVALUATION.md) · [Deployment guide](DEPLOYMENT.md)
 
 ## Start here
 
@@ -77,15 +89,15 @@ Open [KnowledgeOS on localhost](http://127.0.0.1:8000). Stop with Ctrl+C. OCR ne
 
 ## What to try
 
-1. Ask “What’s our remote work policy?” Open the citation. Version 2 gives three remote days with approval. Select version 1 to see the previous one-day rule.
-2. Ask “What is the learning budget and how many paid sick days do we get?” Inspect both source documents. Export the answer and its supporting passages.
-3. Ask “What is our stock ticker?” Expect an explicit abstention.
-4. Upload `data/practice.txt`. Ask “When does the Juniper pilot begin?” Try uploading it a second time. Open its library entry to reindex or delete it.
-5. Compare semantic, keyword and hybrid searches. Inspect the Analytics page to separate your activity from the bundled evaluation.
+Use the questions in the [product tour](#demo-in-under-three-minutes), then add a new document.
 
-[Mobile layout](docs/mobile.png) · [Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md) · [Interview practice](INTERVIEW_GUIDE.md) · [Demo script](DEMO_SCRIPT.md) · [Learning path](LEARNING_GUIDE.md)
+1. Upload [practice.txt](data/practice.txt) and ask “When does the Juniper pilot begin?” Check the cited section for 15 March.
+2. Try uploading the file again. Open the library entry to reindex or delete it.
+3. Compare keyword, semantic and hybrid search. Open Analytics to see how your workspace activity differs from the bundled benchmark.
 
-## Design
+## Architecture
+
+### Design
 
 ```mermaid
 flowchart TD
@@ -103,6 +115,17 @@ flowchart TD
   M --> V
   V --> C["Cited response or abstention"]
 ```
+
+### Engineering decisions
+
+- **Outdated policies.** Only the current version contributes search vectors. Older text remains available to authorized readers for comparison. The server checks the passage, locator and version again before returning a citation.
+- **Paraphrases and exact terms.** Hybrid scoring starts with 66% cosine similarity and 34% keyword coverage. A cross-encoder then scores shortlisted passages against the question. The resulting ranking score does not measure the probability that an answer is true.
+- **Missing evidence.** The selector may decline even when retrieval succeeds. For “Which system tracks incident reports?” the correct paragraph reached the shortlist, but the assistant declined. Reviewing this failure separately from retrieval makes it easier to decide what to change.
+- **Model access.** The default path selects quotations locally. An optional connected model receives the question and selected evidence. Review the provider’s data handling before enabling it.
+
+[Inspect the request flow and storage model](ARCHITECTURE.md) · [Compare the earlier retrieval run](data/pre-rerank.json)
+
+### Technology stack
 
 | Choice | Reason |
 | --- | --- |
@@ -151,18 +174,42 @@ python -m pytest -q
 python evaluate.py
 ```
 
-For development, run the API and `npm run dev` from `web` in separate terminals. Vite proxies API requests to port 8000. Restart the backend after a first build if static files were previously absent. CI builds the frontend, runs tests, evaluates both strategies, checks pgvector and builds the Docker image. The workflow uploads evaluation JSON. It does not publish a server.
+For development, run the API and `npm run dev` from `web` in separate terminals. Vite proxies API requests to port 8000. Restart the backend after a first build if static files were previously absent. The CI workflow is configured to build the frontend, run tests, evaluate both strategies, check pgvector, build a Docker image and upload evaluation JSON. It leaves deployment to the operator.
 
-**Observed locally** — 30 tests passed, including three Chromium workflows. The PostgreSQL smoke test passed separately. The offline hybrid strategy answered 53/53 answerable core questions and 5/8 harder ones, declining all 19 deliberately unsupported questions. Both sets were used during development. Read [the scoring notes](EVALUATION.md) before interpreting these figures.
+### Recorded development checks
+
+| Check | Result | What it covers |
+| --- | --- | --- |
+| Backend | 27 passed | Unit, API and document processing behavior, including OCR |
+| Browser | 3 passed | Chromium workflows using Playwright |
+| PostgreSQL and pgvector | Separate smoke check passed | Search strategies, current citations, history and metrics |
+| Offline evaluation | 80 questions per strategy | 61 answerable questions and 19 missing facts across both sets |
+| Optional local model | 3 requests streamed verified quotations | Qwen2.5 0.5B Instruct via llama.cpp |
+
+The 30 automated tests and the 80 evaluation questions measure different things. Hybrid selection correctly declined all 19 unsupported questions and missed three answerable ones. The answer check requires expected phrases and can miss extra claims. Inspect full quotations when reviewing results.
+
+The [evaluation report](EVALUATION.md) documents the Linux development run. Windows launch, Docker execution, hosted deployment and paid inference remain unverified in that report. Running `python evaluate.py` regenerates the evaluation files using a temporary database.
 
 ## Limits and next steps
 
 This is a portfolio application. The demo has a shared identity. The private configuration still needs a security review before handling confidential content. Queries scan visible chunks, uploads run synchronously and the rate limiter belongs to one process. The server stores normalized text and chat history, with no built-in encryption at rest. The document viewer displays extracted text. It does not reproduce original formatting.
 
-Offline responses are retrieved quotations, never canned answers. With an LLM configured, the provider generates constrained quote selections. The service checks source IDs, text and version before displaying them. A faithful quote can still be irrelevant or false. Filters for common injection phrases miss novel attacks. See [architecture and risks](ARCHITECTURE.md). The models target English. Unicode is accepted, but cross-language accuracy is untested. History organizes independent questions into threads. Context from prior messages is not sent to inference.
+Offline responses quote retrieved passages. With an LLM configured, the provider generates constrained quote selections. The service checks source IDs, text and version before displaying them. A faithful quote can still be irrelevant or false. Filters for common injection phrases miss novel attacks. See [architecture and risks](ARCHITECTURE.md). The models target English. Unicode is accepted, but cross-language accuracy is untested. History organizes independent questions into threads. Context from prior messages is not sent to inference.
 
 Priority improvements include an independently labeled evaluation set, stronger answerability checks, asynchronous ingestion with resource isolation, enterprise SSO, audited role changes, data retention controls and indexed vector and text candidate search.
 
 ## Assets and redistribution
 
-The unmodified quantized ONNX files and tokenizers downloaded by `fetch_models.py` come from [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [MS MARCO MiniLM](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2). See `models/LICENSE`, `models/SHA256SUMS` and `THIRD_PARTY.md`. Review dependency licenses before distribution.
+The unmodified quantized ONNX files and tokenizers downloaded by `fetch_models.py` come from [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [MS MARCO MiniLM](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2). See `models/LICENSE`, `models/SHA256SUMS` and [third-party notices](THIRD_PARTY.md). Review dependency licenses before distribution.
+
+## Further reading
+
+[Learning guide](LEARNING_GUIDE.md) · [Three-minute demonstration](DEMO_SCRIPT.md)
+
+The public repository includes the application source, compiled UI, fixtures and evaluation results. For a technical walkthrough, ask to compare search results with the final citation checks.
+
+---
+
+[Fardin Awati](https://github.com/Faradin94) · Applied AI engineering · India · [LinkedIn](https://www.linkedin.com/in/mr-fardin-a-47b167175) · [Discuss KnowledgeOS](mailto:fardinawati82@gmail.com?subject=KnowledgeOS%20walkthrough)
+
+<sub>© 2026 Fardin Awati. Third-party materials retain their original licenses.</sub>
